@@ -6,7 +6,7 @@
   <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
-  <title th:text="Productos"></title>
+  <title>Productos - Northwind</title>
 </head>
 <body>
 <div class="container">
@@ -18,10 +18,17 @@
     <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
       <a class="navbar-brand" href="#">Northwind</a>
       <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-
       </ul>
     </div>
   </nav>
+
+  <!-- Mensajes generales -->
+  <div th:if="${mensaje != null}" class="alert alert-success" role="alert">
+    <span th:text="${mensaje}"></span>
+  </div>
+  <div th:if="${error != null}" class="alert alert-danger" role="alert">
+    <span th:text="${error}"></span>
+  </div>
 
   <h2>Lista de Productos</h2>
 
@@ -38,6 +45,14 @@
         <button type="submit" class="btn btn-primary">Buscar</button>
       </form>
     </div>
+  </div>
+
+  <!-- Mensajes de búsqueda -->
+  <div th:if="${mensajeBusqueda != null}" class="alert alert-success" role="alert">
+    <span th:text="${mensajeBusqueda}"></span>
+  </div>
+  <div th:if="${errorBusqueda != null}" class="alert alert-danger" role="alert">
+    <span th:text="${errorBusqueda}"></span>
   </div>
 
   <!-- MOSTRAR RESULTADO DE BÚSQUEDA -->
@@ -61,13 +76,6 @@
     </div>
   </div>
 
-  <!-- MENSAJE DE ERROR -->
-  <div th:if="${errorBusqueda != null}" class="alert alert-danger" role="alert">
-    <span th:text="${errorBusqueda}"></span>
-  </div>
-
-  <div th:if="${msg != null}" th:text="${msg}" class="alert alert-success" role="alert"></div>
-
   <!-- TABLA DE TODOS LOS PRODUCTOS -->
   <table class="table table-striped">
     <thead class="thead-dark">
@@ -84,7 +92,6 @@
       <td th:text="${product.productName}"></td>
       <td>$<span th:text="${product.unitPrice}"></span></td>
       <td th:text="${product.unitsInStock}"></td>
-
     </tr>
     </tbody>
   </table>

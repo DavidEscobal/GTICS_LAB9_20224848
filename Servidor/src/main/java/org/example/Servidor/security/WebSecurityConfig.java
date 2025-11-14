@@ -38,8 +38,8 @@ public class WebSecurityConfig {
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails user = User.builder()
-                .username("admin")
-                .password(passwordEncoder().encode("password123"))
+                .username("david@gmail.com")
+                .password(passwordEncoder().encode("20224848"))
                 .roles("USER")
                 .build();
 

@@ -6,7 +6,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-
 @Controller
 @RequestMapping(value = "/product")
 public class ProductController {
@@ -19,37 +18,47 @@ public class ProductController {
 
     @GetMapping({"/list", "", "/"})
     public String listarProductos(Model model) {
-        model.addAttribute("listaProductos", productoDao.listar());
+        try {
+            model.addAttribute("listaProductos", productoDao.listar());
+            model.addAttribute("mensaje", "Productos cargados exitosamente");
+            model.addAttribute("error", null);
+        } catch (Exception e) {
+            model.addAttribute("listaProductos", java.util.Collections.emptyList());
+            model.addAttribute("error", "Error al cargar productos: " + e.getMessage());
+            model.addAttribute("mensaje", null);
+        }
         return "product/list";
     }
 
-    // Para la busqueda
     @GetMapping("/buscar")
     public String buscarProductoPorId(@RequestParam("id") int id, Model model) {
         try {
-            // Buscar el producto por ID usando tu ProductoDao
             Product productoEncontrado = productoDao.buscarPorId(id);
 
             if (productoEncontrado != null) {
-                // Producto encontrado
                 model.addAttribute("productoBuscado", productoEncontrado);
+                model.addAttribute("mensajeBusqueda", "Producto encontrado exitosamente");
                 model.addAttribute("errorBusqueda", null);
             } else {
-                // Producto no encontrado
                 model.addAttribute("productoBuscado", null);
-                model.addAttribute("errorBusqueda", " No se encontró ningún producto con ID: " + id);
+                model.addAttribute("errorBusqueda", "No se encontró ningún producto con ID: " + id);
+                model.addAttribute("mensajeBusqueda", null);
             }
 
         } catch (Exception e) {
-            // Error en la búsqueda
             model.addAttribute("productoBuscado", null);
             model.addAttribute("errorBusqueda", "Error al buscar el producto: " + e.getMessage());
+            model.addAttribute("mensajeBusqueda", null);
         }
 
-        // También cargamos la lista completa para mostrar ambas cosas
-        model.addAttribute("listaProductos", productoDao.listar());
+        // Siempre cargar la lista completa
+        try {
+            model.addAttribute("listaProductos", productoDao.listar());
+        } catch (Exception e) {
+            model.addAttribute("listaProductos", java.util.Collections.emptyList());
+            model.addAttribute("error", "Error al cargar lista de productos: " + e.getMessage());
+        }
+
         return "product/list";
     }
-
-    
 }
